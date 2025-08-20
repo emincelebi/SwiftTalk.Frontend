@@ -1,0 +1,45 @@
+# Flutter/Dart related
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+ios/Flutter/.last_build_id
+
+# IntelliJ/Android Studio
+*.iml
+.idea/
+.android/
+.gradle/
+
+# VSCode
+.vscode/
+
+# Env files
+.env
+.env.*
+!.env.example
+
+# Firebase configs
+google-services.json
+GoogleService-Info.plist
+
+# Keys & signing
+key.jks
+*.keystore
+keystore.properties
+*.p12
+*.mobileprovision
+*.cer
+
+# Databases
+*.db
+*.sqlite
+*.hive
+*.box
+
+# Misc
+.DS_Store
+*.log
