@@ -29,6 +29,8 @@ class MessageBloc extends Bloc<MessageEvent, MessageState> {
       _messages.addAll(messages);
       emit(MessageLoaded(messages: List.from(_messages)));
 
+      _socketService.socket.off('newMessage');
+
       _socketService.socket.emit('joinConversation', event.conversationId);
       _socketService.socket.on('newMessage', (data) {
         add(MessageReceiveEvent(data));

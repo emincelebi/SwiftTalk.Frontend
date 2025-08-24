@@ -187,9 +187,24 @@ class _MessagePageState extends State<MessagePage> {
               ),
             ),
           ),
-          IconButton(
-            onPressed: _sendMessage,
-            icon: const Icon(Icons.send, size: 30),
+          BlocConsumer<MessageBloc, MessageState>(
+            builder: (context, state) {
+              print(state);
+              if (state is MessageLoading) {
+                return const Center(child: CircularProgressIndicator());
+              }
+              return IconButton(
+                onPressed: _sendMessage,
+                icon: const Icon(Icons.send, size: 30),
+              );
+            },
+            listener: (context, state) {
+              if (state is MessageError) {
+                ScaffoldMessenger.of(
+                  context,
+                ).showSnackBar(SnackBar(content: Text(state.message)));
+              }
+            },
           ),
         ],
       ),

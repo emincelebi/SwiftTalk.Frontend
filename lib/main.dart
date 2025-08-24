@@ -9,8 +9,14 @@ import 'package:swifttalk_frontend/features/auth/domain/usecases/login_use_case.
 import 'package:swifttalk_frontend/features/auth/domain/usecases/register_use_case.dart';
 import 'package:swifttalk_frontend/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:swifttalk_frontend/features/auth/presentation/pages/auth_page.dart';
+import 'package:swifttalk_frontend/features/contacts/data/datasources/contacts_remote_data_sources.dart';
+import 'package:swifttalk_frontend/features/contacts/data/repositories/contact_repository_impl.dart';
+import 'package:swifttalk_frontend/features/contacts/domain/usecases/add_contact_use_case.dart';
+import 'package:swifttalk_frontend/features/contacts/domain/usecases/get_contacts_use_case.dart';
+import 'package:swifttalk_frontend/features/contacts/presentation/bloc/contacts_bloc.dart';
 import 'package:swifttalk_frontend/features/conversation/data/datasources/conversations_remote_data_source.dart';
 import 'package:swifttalk_frontend/features/conversation/data/repositories/conversations_repository_impl.dart';
+import 'package:swifttalk_frontend/features/conversation/domain/usecases/check_or_create_conversations_use_case.dart';
 import 'package:swifttalk_frontend/features/conversation/domain/usecases/fetch_conversation_use_case.dart';
 import 'package:swifttalk_frontend/features/conversation/presentation/bloc/conversations_bloc.dart';
 import 'package:swifttalk_frontend/features/conversation/presentation/pages/conversations_page.dart';
@@ -33,11 +39,15 @@ Future<void> main() async {
   final messagesRepository = MessagesRepositoryImpl(
     messageRemoteDataSource: MessageRemoteDataSource(),
   );
+  final contactsRepository = ContactRepositoryImpl(
+    remoteDataSources: ContactsRemoteDataSources(),
+  );
   runApp(
     MyApp(
       authRepository: authRepository,
       conversationsRepository: conversationRepository,
       messagesRepository: messagesRepository,
+      contactsRepository: contactsRepository,
     ),
   );
 }
@@ -46,11 +56,13 @@ class MyApp extends StatelessWidget {
   final AuthRepositoryImpl authRepository;
   final ConversationsRepositoryImpl conversationsRepository;
   final MessagesRepositoryImpl messagesRepository;
+  final ContactRepositoryImpl contactsRepository;
   const MyApp({
     super.key,
     required this.authRepository,
     required this.conversationsRepository,
     required this.messagesRepository,
+    required this.contactsRepository,
   });
 
   @override
@@ -74,6 +86,15 @@ class MyApp extends StatelessWidget {
           create: (_) => MessageBloc(
             fetchMessagesUseCase: FetchMessagesUseCase(
               repository: messagesRepository,
+            ),
+          ),
+        ),
+        BlocProvider(
+          create: (_) => ContactsBloc(
+            GetContactsUseCase(repository: contactsRepository),
+            AddContactUseCase(repository: contactsRepository),
+            CheckOrCreateConversationsUseCase(
+              repository: conversationsRepository,
             ),
           ),
         ),

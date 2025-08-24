@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:swifttalk_frontend/core/constants/color_constants.dart';
+import 'package:swifttalk_frontend/features/contacts/presentation/pages/contact_page.dart';
 import 'package:swifttalk_frontend/features/conversation/presentation/bloc/conversations_bloc.dart';
 import 'package:swifttalk_frontend/features/conversation/presentation/bloc/conversations_event.dart';
 import 'package:swifttalk_frontend/features/conversation/presentation/bloc/conversations_state.dart';
@@ -143,13 +144,23 @@ class _ConversationsPageState extends State<ConversationsPage> {
           ],
         ),
       ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => const ContactPage()),
+          );
+        },
+        backgroundColor: ColorConstants.icon,
+        child: Image.asset('assets/icons/logo.ico', width: 30, height: 30),
+      ),
     );
   }
 
   Widget _buildMessageTile(
     String name,
     String message,
-    DateTime time, // 🔥 string yerine DateTime al
+    DateTime time,
     BuildContext context,
   ) {
     // Tarih formatı

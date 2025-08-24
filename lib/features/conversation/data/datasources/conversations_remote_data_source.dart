@@ -15,13 +15,33 @@ class ConversationsRemoteDataSource {
       Uri.parse('$baseUrl/conversations/'),
       headers: {'Authorization': 'Bearer $token'},
     );
-
+    print("responsee crd ${response.statusCode}");
     if (response.statusCode == 200) {
       final decoded = jsonDecode(response.body);
       final List result = decoded is List ? decoded : decoded['conversations'];
+      print("result crd $result");
       return result.map((json) => ConversationModel.fromJson(json)).toList();
     } else {
       throw Exception('Failed to load conversations');
+    }
+  }
+
+  Future<String> checkOrCreateConversation({required String contactId}) async {
+    String token = await _storage.read(key: 'token') ?? '';
+    final response = await http.post(
+      Uri.parse('$baseUrl/conversations/check-or-create'),
+      body: jsonEncode({'contactId': contactId}),
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    );
+
+    if (response.statusCode == 200) {
+      var result = jsonDecode(response.body);
+      return result['conversationId'];
+    } else {
+      throw Exception('Failed to check conversations');
     }
   }
 }

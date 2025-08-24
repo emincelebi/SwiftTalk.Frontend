@@ -11,4 +11,11 @@ class ConversationsRepositoryImpl implements ConversationRepository {
   Future<List<ConversationModel>> fetchConversations() async {
     return await conversationsRemoteDataSource.fetchConversaions();
   }
+
+  @override
+  Future<String> checkOrCreateConversation({required String contactId}) async {
+    return await conversationsRemoteDataSource.checkOrCreateConversation(
+      contactId: contactId,
+    );
+  }
 }
